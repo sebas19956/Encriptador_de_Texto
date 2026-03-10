@@ -3,20 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Encriptador de Texto</title>
+    <title>Ingreso de Personal</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Encriptador de Texto</h1>
-        <textarea id="input-text" placeholder="Ingrese el texto aquí"></textarea>
-        <div class="buttons">
-            <button class="button" id="encrypt-btn">Encriptar</button>
-            <button class="button" id="decrypt-btn">Desencriptar</button>
-        </div>
-        <textarea id="output-text" placeholder="El resultado aparecerá aquí" readonly></textarea>
-        <button class="button" id="copy-btn">Copiar</button>
-    </div>
+    <main class="container">
+        <header>
+            <h1>Control de Ingreso de Personal</h1>
+            <p>Registra entradas y salidas del equipo en un solo lugar.</p>
+        </header>
+
+        <section class="card">
+            <form id="registro-form">
+                <div class="field-group">
+                    <label for="nombre">Nombre y apellido</label>
+                    <input id="nombre" name="nombre" type="text" placeholder="Ej: Ana López" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="documento">Documento / ID</label>
+                    <input id="documento" name="documento" type="text" placeholder="Ej: 12345678" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="area">Área</label>
+                    <select id="area" name="area" required>
+                        <option value="">Selecciona un área</option>
+                        <option>Administración</option>
+                        <option>Recursos Humanos</option>
+                        <option>Operaciones</option>
+                        <option>Seguridad</option>
+                        <option>TI</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="tipo">Tipo de movimiento</label>
+                    <select id="tipo" name="tipo" required>
+                        <option value="entrada">Entrada</option>
+                        <option value="salida">Salida</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="button primary">Registrar movimiento</button>
+                <button type="button" id="limpiar-registros" class="button danger">Limpiar registros</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Últimos movimientos</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Nombre</th>
+                            <th>ID</th>
+                            <th>Área</th>
+                            <th>Movimiento</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-registros"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
     <script src="script.js"></script>
 </body>
 </html>
